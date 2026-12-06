@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0] - 2026-12-07
+
+### Security
+
+- **Complete vulnerability remediation (Snyk project 53f674c5)**: `npm audit` now reports **0 vulnerabilities** (production and dev). Upgraded Next.js 16.2.1 → 16.5.0 (critical: postcss/sharp chain), sharp 0.34.5 → 0.35.6 (libvips/libheif/librsvg CVEs), postcss 8.5.x → 8.5.23, lodash 4.17.x → 4.18.1 (code injection + prototype pollution), nanoid ≤3.3.17 → 3.3.20 (generator loops + integer overflow), baseline-browser-mapping, source-map-js 1.2.1 → 1.3.0 (event-loop DoS), browserslist, picomatch and the full transitive closure.
+
+### Changed
+
+- **Upgraded `@arghajit/playwright-pulse-report` 0.3.4 → 0.3.6** — the dependency-major that removes the vulnerable subtree outright: `archiver`, `zod`, `ws`, `jsdom`, `d3`, `date-fns`, `lucide-react` and `patch-package` are absent from the dashboard's dependency tree as a result; `nodemailer` 7.0.3 → 10.6.4 and `highcharts` 12.2 → 12.6.2 arrive via the new lockfile pin.
+- Verified at runtime: dashboard builds clean (tsc + tailwind), `next dev` serves `/` 200 and `/api/current-run` renders a real 0.3.6-format report (5 tests / 2 flaky fixture) with no code changes required.
+
 ## [1.2.8] - 2026-03-22
 
 ### Added
